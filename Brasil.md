@@ -1,5 +1,5 @@
 #### Brazilian Football clubs by date of inception
-```
+```sparql
 SELECT ?item ?itemLabel ?inception
 
 WHERE {
