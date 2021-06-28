@@ -17,7 +17,7 @@ LIMIT 1000
 ```
 
 #### PEOPLE FROM PERNAMBUCO WITH EXTERNAL REFERENCES
-```sprql
+```sparql
 SELECT ?item ?itemLabel ?referenciasLabel ?colecoesLabel
 
 WHERE {
