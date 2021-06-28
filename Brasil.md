@@ -40,5 +40,7 @@ ORDER BY ?itemLabel
 
 ## TEst Cypher
 ```SQL
-MATCH (t:Topic)<-[:HAS_TOPIC]-(:Startup)-[:INSIDE_MARKET]->(:Market {name:"finance"}) WITH DISTINCT t, apoc.node.degree(t) as inCount ORDER BY inCount DESC WHERE inCount > 100 RETURN t, inCount
+MATCH (t:Topic)<-[:HAS_TOPIC]-(:Startup)-[:INSIDE_MARKET]->(:Market {name:"finance"})
+WITH DISTINCT t, apoc.node.degree(t) as inCount
+ORDER BY inCount DESC WHERE inCount > 100 RETURN t, inCount
 ```
