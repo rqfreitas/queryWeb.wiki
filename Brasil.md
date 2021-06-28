@@ -1,4 +1,4 @@
-### Brazilian Football clubs by date of inception
+#### Brazilian Football clubs by date of inception
 ```
 SELECT ?item ?itemLabel ?inception
 
@@ -14,4 +14,26 @@ WHERE {
 
 ORDER BY ?inception
 LIMIT 1000
+```
+
+#### PEOPLE FROM PERNAMBUCO WITH EXTERNAL REFERENCES
+```
+SELECT ?item ?itemLabel ?referenciasLabel ?colecoesLabel
+
+WHERE {
+  ?item wdt:P27 wd:Q155 .
+  ?item wdt:P19 ?nasc .
+  ?nasc wdt:P131 wd:Q40942 .
+  {?item wdt:P6379 ?colecoes .}
+  UNION
+  {?item wdt:P1343 ?referencias .}
+  
+ 
+          
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "en" .
+  }
+}
+ORDER BY ?itemLabel
+
 ```
