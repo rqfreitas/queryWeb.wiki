@@ -87,3 +87,21 @@ WHERE {
 ORDER BY ?publicationn
 
 ```
+
+
+SELECT ?item ?itemLabel
+
+WHERE {
+  ?item wdt:P31 wd:Q5 .
+  #?item wdt:P463 ?society .
+  #maths ?item wdt:P106 wd:Q170790 .
+  ?item wdt:P106 wd:Q169470. #physicist
+  ?item wdt:P140 wd:Q23540 .
+  
+  
+  
+          
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "[AUTO_LANGUAGE]" .
+  }
+}
