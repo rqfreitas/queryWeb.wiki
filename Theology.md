@@ -1,5 +1,5 @@
 #### Theologians whose native language is Dutch
-```
+```sparql
 SELECT ?person ?personLabel
 
 WHERE {
