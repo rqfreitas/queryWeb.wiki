@@ -11,3 +11,18 @@ WHERE {
   }
 }
 ```
+
+#### Protestant Brazilian Theologians
+```
+SELECT ?person ?personLabel
+
+WHERE {
+  ?person wdt:P106 wd:Q1234713 .
+  ?person wdt:P27 wd:Q155 .
+  ?person wdt:P140 wd:Q23540 .
+          
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "en" .
+  }
+}
+```
