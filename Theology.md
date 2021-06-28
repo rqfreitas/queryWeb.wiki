@@ -1,4 +1,4 @@
-### Theologians whose native language is Dutch
+#### Theologians whose native language is Dutch
 ```
 SELECT ?person ?personLabel
 
