@@ -13,7 +13,7 @@ WHERE {
 ```
 
 #### Protestant Brazilian Theologians
-```
+```sparql
 SELECT ?person ?personLabel
 
 WHERE {
