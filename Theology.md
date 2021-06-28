@@ -62,3 +62,28 @@ WHERE {
 }
 ORDER BY ?publicationn
 ```
+
+### Tolkien ou Chesterton Books
+```sparql
+SELECT ?item ?itemLabel ?publication
+
+WHERE {
+    {?item wdt:P50 wd:Q892 .}
+  UNION
+  {?item wdt:P50 wd:Q183167 .}
+  
+  ?item wdt:P6216 wd:Q19652 .
+
+  
+
+
+  ?item wdt:P577 ?publication
+  
+          
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en" .
+  }
+}
+ORDER BY ?publicationn
+
+```
