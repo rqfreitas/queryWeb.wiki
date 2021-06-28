@@ -45,3 +45,20 @@ WHERE {
 
 ```
 ## Theologian that has a notable work that is in public domain
+```sparql
+SELECT ?item ?itemLabel ?authorLabel ?publication
+
+WHERE {
+  ?item wdt:P6216 wd:Q19652 .
+  ?item wdt:P50 ?author .
+  ?author wdt:P106 wd:Q1234713 .
+  ?author wdt:P140 wd:Q23540 .
+  ?item wdt:P577 ?publication
+  
+          
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en" .
+  }
+}
+ORDER BY ?publicationn
+```
