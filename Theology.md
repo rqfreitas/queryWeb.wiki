@@ -26,3 +26,21 @@ WHERE {
   }
 }
 ```
+
+#### Church Buildings or Church Congregations situated on Brazil
+```sparql
+SELECT ?item ?itemLabel 
+
+WHERE {
+  {?item wdt:P31 wd:Q2638480 .}
+  UNION
+  {?item wdt:P31 wd:Q16970 .}
+  
+  ?item wdt:P17 wd:Q155 .
+          
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "pt" .
+  }
+}
+
+```
