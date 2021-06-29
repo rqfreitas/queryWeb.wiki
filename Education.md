@@ -16,3 +16,45 @@ WHERE {
   }
 }
 ```
+## Seminaries in Europe
+```sparql
+SELECT ?item ?itemLabel ?coord ?countryLabel
+
+WHERE {
+  
+  
+  ?item wdt:P31 wd:Q233324 .
+  ?item wdt:P17 ?country .
+  ?country wdt:P30 wd:Q46 .
+
+  OPTIONAL {?item wdt:P625 ?coord}
+  #/wdt:P361*
+                           
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE]" .
+  }
+}
+ORDER BY ?countryLabel
+```
+
+## Theological Schools in Europe - didnt work well
+```sparql
+#Faculties e subdivisions of Educationatal organizations that field of study is religious studies or theology
+SELECT ?item ?itemLabel ?coord
+
+WHERE {
+  
+  ?item wdt:P31/wdt:P279* wd:Q5341295.
+  ?item wdt:P17 ?country .
+  ?country wdt:P30 wd:Q46 .
+  {?item wdt:P101 wd:Q34178.}
+  UNION
+  {?item wdt:P101 wd:Q34187.}
+
+  OPTIONAL {?item wdt:P625 ?coord}
+  #/wdt:P361*
+                           
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE]" .
+  }
+}
