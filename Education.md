@@ -59,7 +59,7 @@ WHERE {
   }
 }
 
-USA Seminaries
+### USA Seminaries
 ```sparql
 SELECT ?item ?itemLabel ?coord ?inception ?countryLabel
 
