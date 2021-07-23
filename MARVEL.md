@@ -1,3 +1,20 @@
-```python
 
+## MOVIE BY RELEASE DATE
+```python
+SELECT ?item ?itemLabel ?publication ?release
+
+WHERE {
+  
+  ?item wdt:P179 wd:Q642878.
+  ?item p:P793 ?publication .
+  ?publication ps:P793 wd:Q204854 .
+  ?publication pq:P585 ?release .
+  
+  
+  #/wdt:P361*
+                           
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE]" .
+  }
+}
 ```
