@@ -18,3 +18,28 @@ WHERE {
   }
 }
 ```
+
+```sparql
+SELECT DISTINCT ?item ?itemLabel ?datamsm
+
+WHERE {
+  
+  ?item wdt:P179 wd:Q642878.
+  ?item p:P577 ?publication .
+  ?publication ps:P577 ?datamsm .
+  ?publication pq:P291 wd:Q30 .
+
+
+  
+  FILTER (?datamsm < "2021-07-20"^^xsd:dateTime)
+  
+
+  
+  #/wdt:P361*
+                           
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE]" .
+  }
+  
+}
+```
