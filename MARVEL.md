@@ -70,3 +70,31 @@ WHERE {
 GROUP BY ?item ?itemLabel ?mindata
 ORDER BY desc(?mindata)
 ```
+## CAst
+```sparql
+SELECT ?item ?itemLabel ?nomeLabel ?roleLabel ?others
+
+WHERE {
+  
+  ?item wdt:P179 wd:Q642878.
+  ?item p:P161 ?cast .
+  ?cast ps:P161 ?nome.
+  ?cast pq:P453 ?role.
+  ?cast pq:P4633 ?others.
+  
+
+
+  
+  
+
+  
+  #/wdt:P361*
+                           
+  SERVICE wikibase:label{
+    bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE]" .
+  }
+
+}  
+ 
+
+```
