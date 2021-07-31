@@ -1,6 +1,6 @@
 ## Monarchs
 ```sparql
-SELECT distinct ?item ?itemLabel ?birth ?death ?pbirthLabel ?pdeathLabel ?desc
+SELECT distinct ?item ?itemLabel ?birth ?death ?pbirthLabel ?pdeathLabel ?desc ?geobirthLabel ?geodeathLabel
 
 WHERE {
   
@@ -11,7 +11,8 @@ WHERE {
   optional {?item wdt:P19 ?pbirth}.
   optional {?item wdt:P20 ?pdeath}.
   ?item schema:description ?desc.
-  
+  optional {?pbirth wdt:P525 ?geobirth}.
+  optional {?pdeath wdt:P525 ?geodeath}.
   #/wdt:P361*
                            
   SERVICE wikibase:label{
@@ -19,5 +20,5 @@ WHERE {
   }
   
 
-}  ORDER BY asc(?birth)
+}  
 ```
